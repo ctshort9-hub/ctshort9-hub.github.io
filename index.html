@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caleb Short — Data Scientist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1115;
+    --surface: #171a21;
+    --surface-2: #1e222b;
+    --border: #2a2f3a;
+    --text: #e6e3da;
+    --muted: #9a9789;
+    --accent: #e0b85c;
+    --accent-dim: rgba(224, 184, 92, 0.12);
+    --mono: "Courier Prime", "Courier New", ui-monospace, monospace;
+    --display: "Special Elite", "Courier Prime", monospace;
+    --nav-h: 64px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 17px;
+    line-height: 1.7;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ---------- NAVBAR ---------- */
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    height: var(--nav-h);
+    background: rgba(15, 17, 21, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1080px; height: 100%; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand {
+    font-family: var(--display); font-size: 1.25rem; color: var(--text);
+    letter-spacing: 0.02em;
+  }
+  .brand span { color: var(--accent); }
+  .brand:hover { text-decoration: none; }
+  .nav-links { display: flex; gap: 8px; list-style: none; align-items: center; }
+  .nav-links > li { position: relative; }
+  .nav-btn {
+    display: block; background: none; border: none; cursor: pointer;
+    font: inherit; color: var(--muted); padding: 8px 14px; border-radius: 6px;
+    transition: color .15s, background .15s;
+  }
+  .nav-btn:hover, .nav-btn.active { color: var(--text); background: var(--surface-2); text-decoration: none; }
+  .nav-btn.active { color: var(--accent); }
+  .caret { display: inline-block; margin-left: 6px; font-size: .7em; transition: transform .2s; }
+
+  /* Dropdown */
+  .dropdown {
+    position: absolute; top: calc(100% + 8px); left: 50%;
+    transform: translateX(-50%) translateY(-6px);
+    min-width: 260px; list-style: none;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 8px; box-shadow: 0 16px 40px rgba(0,0,0,.45);
+    opacity: 0; visibility: hidden; transition: opacity .18s, transform .18s, visibility .18s;
+  }
+  .dropdown::before { /* hover bridge */
+    content: ""; position: absolute; top: -10px; left: 0; right: 0; height: 10px;
+  }
+  .has-dropdown:hover .dropdown,
+  .has-dropdown.open .dropdown {
+    opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0);
+  }
+  .has-dropdown:hover .caret, .has-dropdown.open .caret { transform: rotate(180deg); }
+  .dropdown a {
+    display: block; padding: 10px 12px; border-radius: 6px; color: var(--text);
+    font-size: .95rem; line-height: 1.4;
+  }
+  .dropdown a small { display: block; color: var(--muted); font-size: .8rem; }
+  .dropdown a:hover { background: var(--accent-dim); text-decoration: none; }
+  .dropdown .all { border-top: 1px solid var(--border); margin-top: 6px; padding-top: 12px; color: var(--accent); }
+
+  /* Mobile toggle */
+  .menu-toggle {
+    display: none; background: none; border: 1px solid var(--border); border-radius: 6px;
+    width: 42px; height: 38px; cursor: pointer; color: var(--text); font-size: 1.2rem;
+  }
+
+  /* ---------- PAGES ---------- */
+  main { flex: 1; }
+  .page { display: none; animation: fade .35s ease; }
+  .page.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* Hero */
+  .hero { padding: 110px 0 90px; border-bottom: 1px solid var(--border); }
+  .eyebrow { color: var(--accent); font-size: .9rem; letter-spacing: .12em; text-transform: uppercase; }
+  .hero h1 {
+    font-family: var(--display); font-weight: 400;
+    font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.1; margin: 14px 0 24px;
+  }
+  .cursor { display: inline-block; width: .55em; height: 1em; background: var(--accent); vertical-align: -0.1em; margin-left: 4px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .hero p.lede { max-width: 640px; color: var(--muted); font-size: 1.1rem; }
+  .hero-actions { margin-top: 36px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; font: inherit; cursor: pointer; padding: 11px 22px; border-radius: 6px;
+    border: 1px solid var(--accent); background: var(--accent); color: #15130d; font-weight: 700;
+  }
+  .btn:hover { text-decoration: none; filter: brightness(1.08); }
+  .btn.ghost { background: transparent; color: var(--accent); }
+
+  .skills { padding: 70px 0; }
+  .section-title { font-family: var(--display); font-weight: 400; font-size: 1.7rem; margin-bottom: 28px; }
+  .section-title::before { content: "// "; color: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 24px;
+    transition: border-color .2s, transform .2s;
+  }
+  .card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: .95rem; }
+  a.card { display: block; color: inherit; }
+  a.card:hover { border-color: var(--accent); transform: translateY(-3px); text-decoration: none; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .tag { font-size: .78rem; padding: 2px 10px; border: 1px solid var(--border); border-radius: 999px; color: var(--muted); }
+
+  /* Projects / project detail / about */
+  .page-head { padding: 80px 0 40px; }
+  .page-head h1 { font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; }
+  .page-head p { color: var(--muted); max-width: 640px; margin-top: 12px; }
+  .back { display: inline-block; margin-bottom: 18px; font-size: .9rem; }
+  .project-body { padding-bottom: 80px; max-width: 760px; }
+  .project-body h2 { font-size: 1.15rem; margin: 34px 0 10px; color: var(--accent); }
+  .project-body ul { padding-left: 22px; color: var(--muted); }
+  .project-body p { color: var(--muted); }
+  .meta { display: flex; flex-wrap: wrap; gap: 28px; padding: 18px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 10px; font-size: .9rem; }
+  .meta b { display: block; color: var(--text); }
+  .meta span { color: var(--muted); }
+  .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; padding-bottom: 80px; }
+  .about-grid p { color: var(--muted); margin-bottom: 16px; }
+  .timeline { list-style: none; border-left: 2px solid var(--border); padding-left: 20px; }
+  .timeline li { margin-bottom: 22px; position: relative; }
+  .timeline li::before { content: ""; position: absolute; left: -27px; top: 9px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+  .timeline b { display: block; }
+  .timeline span { color: var(--muted); font-size: .9rem; }
+
+  /* ---------- FOOTER ---------- */
+  footer { border-top: 1px solid var(--border); background: var(--surface); padding: 44px 0; }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .footer-inner h4 { font-family: var(--display); font-weight: 400; font-size: 1.3rem; }
+  .footer-inner p { color: var(--muted); font-size: .9rem; }
+  .socials { display: flex; gap: 12px; flex-wrap: wrap; }
+  .social {
+    display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 6px;
+    border: 1px solid var(--border); color: var(--text); font-size: .95rem;
+  }
+  .social:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+  .social svg { width: 18px; height: 18px; fill: currentColor; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 760px) {
+    .menu-toggle { display: block; }
+    .nav-links {
+      position: absolute; top: var(--nav-h); left: 0; right: 0;
+      flex-direction: column; align-items: stretch; gap: 0;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 8px 16px 16px; display: none;
+    }
+    .nav-links.show { display: flex; }
+    .nav-btn { width: 100%; text-align: left; padding: 12px; }
+    .dropdown {
+      position: static; transform: none; min-width: 0; box-shadow: none;
+      border: none; background: transparent; padding: 0 0 0 12px;
+      opacity: 1; visibility: visible; display: none;
+    }
+    .has-dropdown:hover .dropdown { transform: none; }
+    .has-dropdown.open .dropdown { display: block; transform: none; }
+    .hero { padding: 70px 0 60px; }
+    .about-grid { grid-template-columns: 1fr; }
+    body { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#home" class="brand" data-route="home">caleb<span>.</span>short</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-btn" data-route="home">Home</a></li>
+      <li class="has-dropdown" id="projectsMenu">
+        <button class="nav-btn" id="projectsBtn" aria-haspopup="true" aria-expanded="false">Projects<span class="caret">▼</span></button>
+        <ul class="dropdown" role="menu">
+          <li><a href="#project-conjoint" data-route="project-conjoint">Cross-National Conjoint Experiment<small>Survey design · causal inference</small></a></li>
+          <li><a href="#project-immigration" data-route="project-immigration">Immigration Data-Viz Poster<small>R · ggplot2 · Quarto</small></a></li>
+          <li><a href="#project-regression" data-route="project-regression">Regression Lab Toolkit<small>Teaching · R tutorials</small></a></li>
+          <li><a href="#projects" data-route="projects" class="all">View all projects →</a></li>
+        </ul>
+      </li>
+      <li><a href="#about" class="nav-btn" data-route="about">About</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <!-- ============ HOME ============ -->
+  <section class="page" id="home">
+    <div class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Data Scientist · Political Science &amp; Statistics</div>
+        <h1>Turning messy data into clear decisions<span class="cursor"></span></h1>
+        <p class="lede">I'm Caleb Short, a political science major and statistics minor at BYU. I design surveys, build regression models, and make charts that people actually understand, with a focus on public opinion, democracy, and policy.</p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn" data-route="projects">See my work</a>
+          <a href="#contact" class="btn ghost">Get in touch</a>
+        </div>
+      </div>
+    </div>
+    <div class="skills wrap">
+      <h2 class="section-title">What I do</h2>
+      <div class="grid">
+        <div class="card"><h3>Statistical Modeling</h3><p>Linear and logistic regression, interaction effects, and model diagnostics.</p><div class="tags"><span class="tag">R</span><span class="tag">lm / glm</span><span class="tag">inference</span></div></div>
+        <div class="card"><h3>Survey Research</h3><p>Questionnaire design, conjoint experiments, and multilingual fielding in Qualtrics.</p><div class="tags"><span class="tag">Qualtrics</span><span class="tag">AMCE</span></div></div>
+        <div class="card"><h3>Data Visualization</h3><p>Publication-ready graphics that put the takeaway front and center.</p><div class="tags"><span class="tag">ggplot2</span><span class="tag">Quarto</span></div></div>
+        <div class="card"><h3>Teaching &amp; Communication</h3><p>Explaining statistics to students who are seeing it for the first time.</p><div class="tags"><span class="tag">POLI 300 lab</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS INDEX ============ -->
+  <section class="page" id="projects">
+    <div class="wrap">
+      <div class="page-head">
+        <div class="eyebrow">Selected work</div>
+        <h1>Projects</h1>
+        <p>A few things I've built, analyzed, and shipped. Click any card for the full write-up.</p>
+      </div>
+      <div class="grid" style="padding-bottom:80px">
+        <a class="card" href="#project-conjoint" data-route="project-conjoint"><h3>Cross-National Conjoint Experiment</h3><p>Measuring which features of democracy citizens value most across five European countries.</p><div class="tags"><span class="tag">Qualtrics</span><span class="tag">Causal inference</span></div></a>
+        <a class="card" href="#project-immigration" data-route="project-immigration"><h3>Immigration Data-Viz Poster</h3><p>Four chart types examining claims about immigration's fiscal and social burdens in the US.</p><div class="tags"><span class="tag">R</span><span class="tag">ggplot2</span></div></a>
+        <a class="card" href="#project-regression" data-route="project-regression"><h3>Regression Lab Toolkit</h3><p>Step-by-step R labs that take beginners from scatterplots to multiple regression.</p><div class="tags"><span class="tag">Teaching</span><span class="tag">R</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECT: CONJOINT ============ -->
+  <section class="page" id="project-conjoint">
+    <div class="wrap">
+      <div class="page-head">
+        <a href="#projects" class="back" data-route="projects">← All projects</a>
+        <h1>Cross-National Conjoint Experiment</h1>
+        <p>Which features of democracy do citizens trade off when they imagine their country's future?</p>
+      </div>
+      <div class="project-body">
+        <div class="meta"><div><b>Role</b><span>Survey design &amp; translation</span></div><div><b>Tools</b><span>Qualtrics, R</span></div><div><b>Scope</b><span>5 languages</span></div></div>
+        <h2>The question</h2>
+        <p>Respondents compare two hypothetical futures, "Future A" and "Future B," that vary on democratic attributes. Randomizing those attributes lets us estimate how much each one shifts preferences.</p>
+        <h2>What I did</h2>
+        <ul>
+          <li>Built and tested the randomized conjoint design in Qualtrics.</li>
+          <li>Adapted the instrument into Romanian, Dutch, Portuguese, Slovak, and Polish.</li>
+          <li>Prepared the analysis pipeline for average marginal component effects (AMCEs).</li>
+        </ul>
+        <h2>Links</h2>
+        <p><a href="#">Code on GitHub →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECT: IMMIGRATION ============ -->
+  <section class="page" id="project-immigration">
+    <div class="wrap">
+      <div class="page-head">
+        <a href="#projects" class="back" data-route="projects">← All projects</a>
+        <h1>Immigration Data-Viz Poster</h1>
+        <p>Testing common claims about immigration's burdens on the US using public data.</p>
+      </div>
+      <div class="project-body">
+        <div class="meta"><div><b>Course</b><span>POLI 301</span></div><div><b>Tools</b><span>R, ggplot2, Quarto</span></div><div><b>Output</b><span>Research poster</span></div></div>
+        <h2>The question</h2>
+        <p>Do the data support popular claims about immigration's costs? The poster pairs each claim with the evidence.</p>
+        <h2>What I did</h2>
+        <ul>
+          <li>Cleaned and merged data from Cato and other public sources.</li>
+          <li>Designed four distinct chart types, each matched to the shape of its data.</li>
+          <li>Rendered the final poster reproducibly in Quarto.</li>
+        </ul>
+        <h2>Links</h2>
+        <p><a href="#">View poster (PDF) →</a> &nbsp; <a href="#">Code on GitHub →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECT: REGRESSION ============ -->
+  <section class="page" id="project-regression">
+    <div class="wrap">
+      <div class="page-head">
+        <a href="#projects" class="back" data-route="projects">← All projects</a>
+        <h1>Regression Lab Toolkit</h1>
+        <p>Hands-on R labs for students meeting regression for the first time.</p>
+      </div>
+      <div class="project-body">
+        <div class="meta"><div><b>Role</b><span>Lab instructor</span></div><div><b>Course</b><span>POLI 300</span></div><div><b>Tools</b><span>R, RStudio</span></div></div>
+        <h2>The goal</h2>
+        <p>Help political science students read a regression table with confidence and explain what a coefficient means in plain English.</p>
+        <h2>What's inside</h2>
+        <ul>
+          <li>Guided exercises that go from scatterplots to OLS to multiple regression.</li>
+          <li>Reusable templates for annotated ggplot figures.</li>
+          <li>Common-mistake checklists for interpreting output.</li>
+        </ul>
+        <h2>Links</h2>
+        <p><a href="#">Lab materials →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="page" id="about">
+    <div class="wrap">
+      <div class="page-head">
+        <div class="eyebrow">About</div>
+        <h1>Hi, I'm Caleb.</h1>
+      </div>
+      <div class="about-grid">
+        <div>
+          <p>I study political science with a minor in statistics at Brigham Young University. My work sits where social science questions meet quantitative methods: survey experiments, regression, and visual storytelling.</p>
+          <p>I also teach a lab section for an introductory stats and regression course, which has taught me that the best analysis is the one your audience can follow.</p>
+          <p>I'm currently open to data science and research internships.</p>
+        </div>
+        <ul class="timeline">
+          <li><b>B.S. Political Science</b><span>Brigham Young University · Statistics minor</span></li>
+          <li><b>Lab Instructor, POLI 300</b><span>Teaching R and regression</span></li>
+          <li><b>Brooks Pest Solutions</b><span>Industry experience</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer id="contact">
+  <div class="wrap footer-inner">
+    <div>
+      <h4>Let's connect.</h4>
+      <p>© <span id="year"></span> Caleb Short</p>
+    </div>
+    <div class="socials">
+      <a class="social" href="https://www.linkedin.com/in/your-handle" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        LinkedIn
+      </a>
+      <a class="social" href="https://github.com/your-handle" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2.04c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.17 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.65.25 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.57A12 12 0 0 0 12 .3"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const pages = [...document.querySelectorAll('.page')];
+  const navLinks = document.getElementById('navLinks');
+  const toggle = document.getElementById('menuToggle');
+  const projectsMenu = document.getElementById('projectsMenu');
+  const projectsBtn = document.getElementById('projectsBtn');
+
+  function show(route) {
+    if (!document.getElementById(route) || !document.getElementById(route).classList.contains('page')) route = 'home';
+    pages.forEach(p => p.classList.toggle('active', p.id === route));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    if (route === 'home') document.querySelector('.nav-btn[data-route="home"]').classList.add('active');
+    else if (route === 'about') document.querySelector('.nav-btn[data-route="about"]').classList.add('active');
+    else projectsBtn.classList.add('active');
+    window.scrollTo({ top: 0 });
+  }
+
+  // Route links (keep footer #contact as normal scroll)
+  document.querySelectorAll('[data-route]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const r = a.dataset.route;
+      history.pushState(null, '', '#' + r);
+      show(r);
+      closeMenus();
+    });
+  });
+
+  // Projects dropdown: hover on desktop (CSS), click/tap toggles everywhere
+  projectsBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    const open = projectsMenu.classList.toggle('open');
+    projectsBtn.setAttribute('aria-expanded', open);
+  });
+  document.addEventListener('click', e => {
+    if (!projectsMenu.contains(e.target)) projectsMenu.classList.remove('open');
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenus(); });
+
+  // Mobile menu
+  toggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('show');
+    toggle.setAttribute('aria-expanded', open);
+    toggle.textContent = open ? '✕' : '☰';
+  });
+  function closeMenus() {
+    projectsMenu.classList.remove('open');
+    navLinks.classList.remove('show');
+    toggle.textContent = '☰';
+    toggle.setAttribute('aria-expanded', false);
+  }
+
+  window.addEventListener('popstate', () => show(location.hash.slice(1) || 'home'));
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const initial = location.hash.slice(1);
+  show(initial === 'contact' ? 'home' : (initial || 'home'));
+</script>
+</body>
+</html>
